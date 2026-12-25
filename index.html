@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#2a0f14">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Tulumbacılar</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+html,body{position:fixed;inset:0;margin:0;overflow:hidden;overscroll-behavior:none;touch-action:none;background:#2a0f14;color:#fbeed2;font-family:Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif}
+canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;outline:0;touch-action:none;background:#2a0f14}
+#yukle{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;background:radial-gradient(circle at 50% 42%,#5a2028,#2a0f14 75%);transition:opacity .35s;padding:24px}
+#yukle h1{margin:0;font-size:44px;line-height:1.05;font-weight:700}
+#yol{width:180px;height:9px;border-radius:5px;background:rgba(251,238,210,.18);overflow:hidden}#yol i{display:block;height:100%;width:0;background:#f0b63c;border-radius:5px;transition:width .2s}
+#ileti{margin:0;font-size:17px;line-height:1.35;max-width:300px;min-height:1.35em}
+#pay{position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+</style>
+</head>
+<body>
+<canvas id="unity-canvas" tabindex="-1"></canvas>
+<div id="yukle"><h1>Tulumbacılar</h1><div id="yol"><i></i></div><p id="ileti"></p></div>
+<div id="pay"></div>
+<script src="Build/1b93cd2ac4c1ce0ccd4d4c4e282c7502.loader.js"></script>
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)},cv=$('#unity-canvas'),oran=Math.min(window.devicePixelRatio||1,2);
+  function ileti(m){$('#yukle').style.display='flex';$('#yukle').style.opacity=1;$('#yol').style.display='none';$('#ileti').textContent=m}
+  function pay(){var s=getComputedStyle($('#pay'));window.OYUN_PAY=[s.paddingLeft,s.paddingTop,s.paddingRight,s.paddingBottom].map(function(v){return(parseFloat(v)||0)*oran})}
+  pay();addEventListener('resize',pay);addEventListener('orientationchange',function(){setTimeout(pay,300)});
+  ['gesturestart','gesturechange','dblclick','contextmenu','selectstart'].forEach(function(o){document.addEventListener(o,function(e){e.preventDefault()},{passive:false})});
+  document.addEventListener('touchmove',function(e){e.preventDefault()},{passive:false});
+  cv.addEventListener('webglcontextlost',function(){ileti('Telefonun ekran belleği doldu. Sayfayı yenileyip yeniden dene.')});
+  var d=document.createElement('canvas').getContext('webgl2');
+  if(!d){ileti('Bu tarayıcı oyunu açamıyor. Safari ya da Chrome\'un güncel sürümüyle dene.');return}
+  if(!d.getExtension('WEBGL_compressed_texture_astc'))console.info('ASTC desteklenmiyor; dokular açılmış olarak yüklenecek');
+  var u=d.getExtension('WEBGL_lose_context');if(u)u.loseContext();
+  createUnityInstance(cv,{dataUrl:'Build/93bad0cf7c4991466294d2da8d47a3ef.data.unityweb',frameworkUrl:'Build/93bf8c1cdde2e2b28e88b71c6d8b2b3a.framework.js.unityweb',codeUrl:'Build/44a57e594ca3cfaccf83575dce903e19.wasm.unityweb',streamingAssetsUrl:'StreamingAssets',companyName:"Mini",productName:"Tulumbacilar",productVersion:'1.0',devicePixelRatio:oran,matchWebGLToCanvasSize:true,showBanner:function(m,t){if(t==='error'){console.error(m);ileti('Oyun açılamadı. Sayfayı yenileyip yeniden dene.')}else console.warn(m)}},
+    function(p){$('#yol i').style.width=Math.round(p*100)+'%'})
+  .then(function(o){window.OYUN=o;var y=$('#yukle');y.style.opacity=0;setTimeout(function(){y.style.display='none'},400)})
+  .catch(function(e){console.error(e);ileti('Oyun açılamadı. Bağlantını denetleyip sayfayı yenile.')});
+})();
+</script>
+</body>
+</html>
